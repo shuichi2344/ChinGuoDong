@@ -161,12 +161,13 @@
         }
 
         .complete-btn {
-            background: #28a745;
-            color: white;
+            background: white;
+            color: #4A90E2;
             border: none;
             padding: 14px 24px;
             font-size: 1.1em;
             border-radius: 8px;
+            border: #4A90E2 2px solid;
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 20px;
@@ -175,7 +176,8 @@
         }
 
         .complete-btn:hover {
-            background: #218838;
+            background: #4A90E2;
+            color: white;
             transform: translateY(-2px);
         }
 
@@ -286,7 +288,7 @@
             </div>
 
             <button class="control-btn reset-btn" onclick="resetCake()">🔄 Reset Cake</button>
-            <button class="complete-btn" onclick="completeCake()">🎉 Complete Cake!</button>
+            <button class="complete-btn" onclick="completeCake()"><b>🎉 Complete Cake!</b></button>
         </div>
     </div>
 
