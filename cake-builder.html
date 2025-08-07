@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Dream Cake! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="20" cy="20" r="1" fill="%234A90E2" opacity="0.6"/><circle cx="80" cy="30" r="1.5" fill="%2356A3F7" opacity="0.7"/><circle cx="40" cy="70" r="1.2" fill="%233A7BD5" opacity="0.8"/><circle cx="70" cy="80" r="1" fill="%234A90E2" opacity="0.6"/><circle cx="10" cy="50" r="1.3" fill="%2356A3F7" opacity="0.7"/><circle cx="90" cy="60" r="1.1" fill="%233A7BD5" opacity="0.8"/><circle cx="60" cy="10" r="1.4" fill="%234A90E2" opacity="0.6"/><circle cx="30" cy="90" r="1" fill="%2356A3F7" opacity="0.7"/><circle cx="85" cy="15" r="1.2" fill="%233A7BD5" opacity="0.8"/><circle cx="15" cy="85" r="1.3" fill="%234A90E2" opacity="0.6"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            background-size: 200px 200px;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cake-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border: 2px solid #4A90E2;
+        }
+
+        .controls-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border: 2px solid #4A90E2;
+        }
+
+        h1 {
+            color: #2E5BBA;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .cake-display {
+            width: 280px;
+            height: 350px;
+            margin: 20px auto;
+            position: relative;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #4A90E2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .cake-layer {
+            width: 80%;
+            height: 45px;
+            margin: 2px 0;
+            border-radius: 8px;
+            border: 5px solid #654321;
+            position: relative;
+            animation: addLayer 0.4s ease-out;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes addLayer {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+                 .cake-decoration {
+             position: absolute;
+             font-size: 18px;
+             cursor: grab;
+             user-select: none;
+             z-index: 10;
+             transition: transform 0.15s ease;
+             will-change: transform;
+             touch-action: none;
+         }
+
+         .cake-decoration:hover {
+             transform: scale(1.1);
+         }
+
+         .cake-decoration:active {
+             cursor: grabbing;
+         }
+
+         .cake-decoration.dragging {
+             transition: none !important;
+             transform: scale(1.2);
+             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+         }
+
+         .cake-decoration.dragging::after {
+             content: '';
+             position: absolute;
+             top: 50%;
+             left: 50%;
+             width: 4px;
+             height: 4px;
+             background: #ff0000;
+             border-radius: 50%;
+             transform: translate(-50%, -50%);
+             pointer-events: none;
+         }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        .control-group h3 {
+            color: #2E5BBA;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 8px;
+        }
+
+        .control-btn {
+            background: #4A90E2;
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: #357ABD;
+            transform: translateY(-1px);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .complete-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+            font-weight: 500;
+        }
+
+        .complete-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+
+        .message {
+            color: #2E5BBA;
+            font-weight: 500;
+            margin-top: 15px;
+            font-size: 1em;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 16px;
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .drag-instructions {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .cake-display {
+                width: 250px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floating-elements"></div>
+    
+    <div class="container">
+        <div class="cake-section">
+            <h1>🎂 Build Your Cake! 🎂</h1>
+            <div class="cake-display" id="cakeDisplay">
+            </div>
+            <div class="drag-instructions">
+                💡 Drag decorations around to position them exactly where you want!
+            </div>
+            <div class="message" id="message"></div>
+        </div>
+
+        <div class="controls-section">
+            <div class="control-group">
+                <h3>🍰 Cake Layers</h3>
+                <div class="button-grid">
+                    <button class="control-btn" onclick="addLayer('chocolate')">🍫 Chocolate</button>
+                    <button class="control-btn" onclick="addLayer('vanilla')">🍦 Vanilla</button>
+                    <button class="control-btn" onclick="addLayer('strawberry')">🍓 Strawberry</button>
+                    <button class="control-btn" onclick="addLayer('red-velvet')">❤️ Red Velvet</button>
+                    <button class="control-btn" onclick="addLayer('carrot')">🥕 Carrot</button>
+                    <button class="control-btn" onclick="addLayer('lemon')">🍋 Lemon</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>🎨 Frosting & Toppings</h3>
+                <div class="button-grid">
+                    <button class="control-btn" onclick="addFrosting('vanilla')">🍦 Vanilla</button>
+                    <button class="control-btn" onclick="addFrosting('chocolate')">🍫 Chocolate</button>
+                    <button class="control-btn" onclick="addFrosting('strawberry')">🍓 Strawberry</button>
+                    <button class="control-btn" onclick="addFrosting('cream-cheese')">🧀 Cream Cheese</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>✨ Decorations</h3>
+                <div class="button-grid">
+                    <button class="control-btn" onclick="addDecoration('candle')">🕯️ Candle</button>
+                    <button class="control-btn" onclick="addDecoration('sprinkles')">✨ Sprinkles</button>
+                    <button class="control-btn" onclick="addDecoration('cherry')">🍒 Cherry</button>
+                    <button class="control-btn" onclick="addDecoration('flower')">🌸 Flower</button>
+                    <button class="control-btn" onclick="addDecoration('star')">⭐ Star</button>
+                    <button class="control-btn" onclick="addDecoration('heart')">💖 Heart</button>
+                </div>
+            </div>
+
+            <button class="control-btn reset-btn" onclick="resetCake()">🔄 Reset Cake</button>
+            <button class="complete-btn" onclick="completeCake()">🎉 Complete Cake!</button>
+        </div>
+    </div>
+
+    <script>
+        const cakeDisplay = document.getElementById('cakeDisplay');
+        const message = document.getElementById('message');
+        
+        // Create audio element for pop sound
+        const popSound = new Audio('effects/pop.mp3');
+        popSound.volume = 0.5; // Set volume to 50%
+        
+        let cakeData = {
+            layers: [],
+            frosting: [],
+            decorations: []
+        };
+        
+        const MAX_LAYERS = 6;
+        const MAX_FROSTING = 4;
+
+        const layerColors = {
+            'chocolate': '#8B4513',
+            'vanilla': '#FFF8DC',
+            'strawberry': '#FF69B4',
+            'red-velvet': '#DC143C',
+            'carrot': '#FF8C00',
+            'lemon': '#FFFACD'
+        };
+
+        const layerBorderColors = {
+            'chocolate': '#5D4037',
+            'vanilla': '#DAA520',
+            'strawberry': '#FF1493',
+            'red-velvet': '#8B0000',
+            'carrot': '#FF4500',
+            'lemon': '#FFD700'
+        };
+
+        const frostingColors = {
+            'vanilla': '#FFFFFF',
+            'chocolate': '#8B4513',
+            'strawberry': '#FFB6C1',
+            'cream-cheese': '#F5F5DC'
+        };
+
+        const frostingBorderColors = {
+            'vanilla': '#FFD700',
+            'chocolate': '#654321',
+            'strawberry': '#FF69B4',
+            'cream-cheese': '#DEB887'
+        };
+
+        function addLayer(flavor) {
+            if (cakeData.layers.length >= MAX_LAYERS) {
+                message.textContent = `Maximum ${MAX_LAYERS} layers reached! 🎂`;
+                setTimeout(() => message.textContent = '', 2000);
+                return;
+            }
+            
+            // Play pop sound
+            popSound.currentTime = 0; // Reset audio to start
+            popSound.play().catch(e => console.log('Pop sound failed:', e));
+            
+            const layer = document.createElement('div');
+            layer.className = 'cake-layer';
+            layer.style.backgroundColor = layerColors[flavor];
+            layer.style.border = `5px solid ${layerBorderColors[flavor]}`;
+            layer.title = flavor;
+            
+            cakeDisplay.appendChild(layer);
+            cakeData.layers.push(flavor);
+            
+            message.textContent = `Added ${flavor} layer! (${cakeData.layers.length}/${MAX_LAYERS}) 🎂`;
+            setTimeout(() => message.textContent = '', 2000);
+        }
+
+        function addFrosting(type) {
+            if (cakeData.frosting.length >= MAX_FROSTING) {
+                message.textContent = `Maximum ${MAX_FROSTING} frosting layers reached! 🎨`;
+                setTimeout(() => message.textContent = '', 2000);
+                return;
+            }
+
+            // Play pop sound
+            popSound.currentTime = 0; // Reset audio to start
+            popSound.play().catch(e => console.log('Pop sound failed:', e));
+
+            const frosting = document.createElement('div');
+            frosting.className = 'cake-layer frosting';
+            frosting.style.backgroundColor = frostingColors[type];
+            frosting.style.height = '20px';
+            frosting.style.marginTop = '4px';
+            frosting.style.border = `3px solid ${frostingBorderColors[type]}`;
+            frosting.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+            frosting.title = type + ' frosting';
+            
+            cakeDisplay.appendChild(frosting);
+            cakeData.frosting.push(type);
+            
+            message.textContent = `Added ${type} frosting! (${cakeData.frosting.length}/${MAX_FROSTING}) 🎨`;
+            setTimeout(() => message.textContent = '', 2000);
+        }
+
+        function addDecoration(type) {
+            // Play pop sound
+            popSound.currentTime = 0; // Reset audio to start
+            popSound.play().catch(e => console.log('Pop sound failed:', e));
+            
+            const decoration = document.createElement('div');
+            decoration.className = 'cake-decoration';
+            
+            const decorations = {
+                'candle': '🕯️',
+                'sprinkles': '✨',
+                'cherry': '🍒',
+                'flower': '🌸',
+                'star': '⭐',
+                'heart': '💖'
+            };
+            
+            decoration.textContent = decorations[type];
+            decoration.style.left = Math.random() * 60 + 20 + '%';
+            decoration.style.top = Math.random() * 60 + 20 + '%';
+            decoration.setAttribute('data-type', type);
+            
+            // Add drag functionality
+            makeDraggable(decoration);
+            
+            cakeDisplay.appendChild(decoration);
+            
+            // Store decoration with its position
+            const decorationData = {
+                type: type,
+                position: {
+                    left: decoration.style.left,
+                    top: decoration.style.top
+                }
+            };
+            cakeData.decorations.push(decorationData);
+            
+            message.textContent = `Added ${type} decoration! Drag it around! ✨`;
+            setTimeout(() => message.textContent = '', 2000);
+        }
+
+                 function makeDraggable(element) {
+             let isDragging = false;
+             let startX, startY;
+             let initialLeft, initialTop;
+
+             element.addEventListener('mousedown', dragStart);
+             element.addEventListener('touchstart', dragStart);
+             document.addEventListener('mousemove', drag);
+             document.addEventListener('touchmove', drag);
+             document.addEventListener('mouseup', dragEnd);
+             document.addEventListener('touchend', dragEnd);
+
+             function dragStart(e) {
+                 e.preventDefault();
+                 isDragging = true;
+                 
+                 // Get initial position
+                 const rect = element.getBoundingClientRect();
+                 const cakeRect = cakeDisplay.getBoundingClientRect();
+                 
+                 if (e.type === 'touchstart') {
+                     startX = e.touches[0].clientX;
+                     startY = e.touches[0].clientY;
+                 } else {
+                     startX = e.clientX;
+                     startY = e.clientY;
+                 }
+                 
+                 initialLeft = rect.left - cakeRect.left;
+                 initialTop = rect.top - cakeRect.top;
+                 
+                 element.style.transition = 'none';
+                 element.style.zIndex = '1000';
+                 element.classList.add('dragging');
+             }
+
+             function drag(e) {
+                 if (!isDragging) return;
+                 e.preventDefault();
+
+                 let currentX, currentY;
+                 if (e.type === 'touchmove') {
+                     currentX = e.touches[0].clientX;
+                     currentY = e.touches[0].clientY;
+                 } else {
+                     currentX = e.clientX;
+                     currentY = e.clientY;
+                 }
+
+                 const deltaX = currentX - startX;
+                 const deltaY = currentY - startY;
+                 
+                 const cakeRect = cakeDisplay.getBoundingClientRect();
+                 const newLeft = initialLeft + deltaX;
+                 const newTop = initialTop + deltaY;
+                 
+                 // Constrain to cake boundaries
+                 const maxLeft = cakeRect.width - element.offsetWidth;
+                 const maxTop = cakeRect.height - element.offsetHeight;
+                 
+                 const constrainedLeft = Math.max(0, Math.min(maxLeft, newLeft));
+                 const constrainedTop = Math.max(0, Math.min(maxTop, newTop));
+                 
+                 element.style.left = constrainedLeft + 'px';
+                 element.style.top = constrainedTop + 'px';
+             }
+
+                                        function dragEnd(e) {
+                 if (!isDragging) return;
+                 isDragging = false;
+                 
+                 element.classList.remove('dragging');
+                 element.style.transition = 'transform 0.15s ease';
+                 element.style.zIndex = '10';
+                 
+                 // Keep the current pixel position and convert to percentage
+                 const currentLeft = parseFloat(element.style.left);
+                 const currentTop = parseFloat(element.style.top);
+                 const cakeRect = cakeDisplay.getBoundingClientRect();
+                 
+                 // Convert pixel position to percentage
+                 const leftPercent = (currentLeft / cakeRect.width) * 100;
+                 const topPercent = (currentTop / cakeRect.height) * 100;
+                 
+                 // Update stored position
+                 const decorationIndex = cakeData.decorations.findIndex(d => 
+                     d.type === element.getAttribute('data-type')
+                 );
+                 
+                 if (decorationIndex !== -1) {
+                     cakeData.decorations[decorationIndex].position = {
+                         left: Math.max(0, Math.min(100, leftPercent)) + '%',
+                         top: Math.max(0, Math.min(100, topPercent)) + '%'
+                     };
+                     
+                     // Update element position to percentage
+                     element.style.left = cakeData.decorations[decorationIndex].position.left;
+                     element.style.top = cakeData.decorations[decorationIndex].position.top;
+                 }
+             }
+         }
+
+
+                 function resetCake() {
+             // Clear the visual cake display
+             cakeDisplay.innerHTML = '';
+             
+             // Reset the data structure
+             cakeData = {
+                 layers: [],
+                 frosting: [],
+                 decorations: []
+             };
+             
+             // Clear any stored data
+             localStorage.removeItem('birthdayCake');
+             
+             // Clear the message
+             message.textContent = 'Cake reset! Start building again! 🎂';
+             setTimeout(() => message.textContent = '', 2000);
+             
+             console.log('Cake reset. New cakeData:', cakeData);
+         }
+
+         function completeCake() {
+             if (cakeData.layers.length === 0) {
+                 message.textContent = 'Add at least one layer to your cake! 🎂';
+                 return;
+             }
+             
+             // Save the actual HTML structure of the cake
+             const cakeHTML = cakeDisplay.innerHTML;
+             console.log('Saving cake HTML:', cakeHTML);
+             
+             // Save both the data and the HTML
+             const saveData = {
+                 cakeData: cakeData,
+                 cakeHTML: cakeHTML
+             };
+             
+             localStorage.setItem('birthdayCake', JSON.stringify(saveData));
+             window.location.href = 'celebration.html';
+         }
+
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            const elements = ['🎂', '🍾', '🥳'];
+            
+            for (let i = 0; i < 12; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 8 + 's';
+                element.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(element);
+            }
+        }
+
+        createFloatingElements();
+    </script>
+</body>
+</html> 

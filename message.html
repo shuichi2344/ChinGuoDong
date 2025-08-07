@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f2f2f7;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            background: #f2f2f7;
+            height: 100%;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .messages>* {
+            margin-bottom: 10px;
+            align-self: center;
+        }
+
+        .typing-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 10px;
+            margin-left: -120px;
+        }
+
+
+        .typing-indicator {
+            background: #e5e5ea;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            max-width: 70%;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #8e8e93;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .msg-img {
+            width: 200px;
+            height: auto;
+            border-radius: 18px;
+            align-self: center;
+            display: block;
+        }
+
+        .file-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 70%;
+            margin-bottom: 6px;
+        }
+
+        .file-img {
+            width: 100px;
+            padding: 2px;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .file-name {
+            font-size: 13px;
+            color: #5e5e61;
+            font-weight: 400;
+            margin-top: 6px;
+            text-align: center;
+            user-select: text;
+        }
+
+        @media (max-width: 600px) {
+            .msg-img {
+                max-width: 95vw;
+                max-height: 28vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="message-container">
+        <div class="messages" id="messages">
+            <!-- Messages will appear here -->
+        </div>
+    </div>
+    
+
+    <script>
+        const messagesContainer = document.getElementById('messages');
+        let messageIndex = 0;
+
+        const messageSequence = [
+            { type: 'typing', duration: 1200 },
+            { type: 'image', src: 'images/hbd text.png', delay: 400 },
+            { type: 'typing', duration: 1000 },
+            { type: 'image', src: 'images/something for u text.png', delay: 400 },
+            { type: 'typing', duration: 1000 },
+            { type: 'file', delay: 400 }
+        ];
+
+        function addMessage(message) {
+            if (message.type === 'typing') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'typing-wrapper';
+
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.innerHTML = `
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        `;
+
+                wrapper.appendChild(typingDiv);
+                messagesContainer.appendChild(wrapper);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            } else if (message.type === 'image') {
+                const img = document.createElement('img');
+                img.src = message.src;
+                img.className = 'msg-img';
+                img.alt = '';
+                messagesContainer.appendChild(img);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            } else if (message.type === 'file') {
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'file-section';
+                fileDiv.onclick = () => {
+                    window.location.href = 'index.html';
+                };
+
+                const img = document.createElement('img');
+                img.src = 'images/file_pic.png';
+                img.className = 'file-img';
+                img.alt = '';
+                fileDiv.appendChild(img);
+
+                const name = document.createElement('div');
+                name.className = 'file-name';
+                name.textContent = "Chin Guo Dong's bday";
+                fileDiv.appendChild(name);
+
+                messagesContainer.appendChild(fileDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        }
+
+        function showNextMessage() {
+            if (messageIndex >= messageSequence.length) return;
+
+            const currentMessage = messageSequence[messageIndex];
+
+            if (currentMessage.type === 'typing') {
+                addMessage(currentMessage);
+                setTimeout(() => {
+                    const typingWrapper = messagesContainer.querySelector('.typing-wrapper');
+                    if (typingWrapper) typingWrapper.remove();
+                    messageIndex++;
+                    showNextMessage();
+                }, currentMessage.duration);
+
+            } else {
+                setTimeout(() => {
+                    addMessage(currentMessage);
+                    messageIndex++;
+                    showNextMessage();
+                }, currentMessage.delay);
+            }
+        }
+
+        setTimeout(showNextMessage, 800);
+    </script>
+</body>
+
+</html>

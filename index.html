@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21st Birthday! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'League Spartan', sans-serif;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="20" cy="20" r="1" fill="%234A90E2" opacity="0.6"/><circle cx="80" cy="30" r="1.5" fill="%2356A3F7" opacity="0.7"/><circle cx="40" cy="70" r="1.2" fill="%233A7BD5" opacity="0.8"/><circle cx="70" cy="80" r="1" fill="%234A90E2" opacity="0.6"/><circle cx="10" cy="50" r="1.3" fill="%2356A3F7" opacity="0.7"/><circle cx="90" cy="60" r="1.1" fill="%233A7BD5" opacity="0.8"/><circle cx="60" cy="10" r="1.4" fill="%234A90E2" opacity="0.6"/><circle cx="30" cy="90" r="1" fill="%2356A3F7" opacity="0.7"/><circle cx="85" cy="15" r="1.2" fill="%233A7BD5" opacity="0.8"/><circle cx="15" cy="85" r="1.3" fill="%234A90E2" opacity="0.6"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            background-size: 200px 200px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            max-width: 800px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 60px 40px;
+                max-width: 600px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .birthday-text {
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+                padding: 60px 40px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .birthday-text {
+                font-size: 1.3em;
+            }
+
+            .cake-preview {
+                width: 200px;
+                height: 150px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2E5BBA;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .birthday-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .cake-preview {
+            width: 200px;
+            height: 150px;
+            margin: 30px auto;
+            background: url('images/cake pic.jpg') no-repeat center center;
+            background-size: contain;
+            border-radius: 8px;
+            position: relative;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .cake-intro {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .next-btn {
+            background: #4A90E2;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .next-btn:hover {
+            background: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <div class="container">
+        <h1><b>Happy 21st Birthday! 🎂</b></h1>
+        <div class="birthday-text">
+            <p>Dear Chin Guo Dong,</p>
+            <p>Today is a veryy special day. So, I'm going to make it your most memorable one 🥰</p>
+            <p>Let's start by customizing your birthday cake! You can choose different flavors, colors, and decorations to make it perfectly yours! ✨</p>
+            <p>From, Shirlyn 💗</p>
+        </div>
+
+        <div class="cake-preview"></div>
+
+        <button class="next-btn" onclick="nextPage()">Let's Go!</button>
+    </div>
+
+    <script>
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            const elements = ['💗', '🎉', '🎂'];
+
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 8 + 's';
+                element.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(element);
+            }
+        }
+
+        function nextPage() {
+            window.location.href = 'cake-builder.html';
+        }
+
+        createFloatingElements();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21st Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+                 body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             background-image: url('images/background plate.png');
+             background-size: cover;
+             background-position: center;
+             background-repeat: no-repeat;
+             min-height: 100vh;
+             overflow: hidden;
+             position: relative;
+         }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .birthday-message {
+            margin-bottom: 25px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: black;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            animation: gentlePulse 3s ease-in-out infinite;
+          
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .birthday-text {
+            font-size: 1.4em;
+            color: black;
+            margin-bottom: 25px;
+            line-height: 1.6;
+
+        }
+
+        .cake-section {
+            margin-bottom: 25px;
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+                                   .completed-cake {
+              width: 280px;
+              height: 350px;
+              margin: 20px auto;
+              position: relative;
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-end;
+              align-items: center;
+              overflow: hidden;
+          }
+
+                 .cake-layer {
+             width: 80%;
+             height: 45px;
+             margin: 2px 0;
+             border-radius: 8px;
+             border: 5px solid #654321;
+             position: relative;
+             animation: addLayer 0.4s ease-out;
+             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+         }
+
+         @keyframes addLayer {
+             from { transform: scale(0.8); opacity: 0; }
+             to { transform: scale(1); opacity: 1; }
+         }
+
+                 .cake-decoration {
+             position: absolute;
+             font-size: 18px;
+             cursor: grab;
+             user-select: none;
+             z-index: 10;
+             transition: transform 0.15s ease;
+             will-change: transform;
+             touch-action: none;
+         }
+
+         .cake-decoration:hover {
+             transform: scale(1.1);
+         }
+
+         .cake-decoration:active {
+             cursor: grabbing;
+         }
+
+         .cake-decoration.dragging {
+             transition: none !important;
+             transform: scale(1.2);
+             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+         }
+
+         .cake-decoration.dragging::after {
+             content: '';
+             position: absolute;
+             top: 50%;
+             left: 50%;
+             width: 4px;
+             height: 4px;
+             background: #ff0000;
+             border-radius: 50%;
+             transform: translate(-50%, -50%);
+             pointer-events: none;
+         }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+
+        
+         
+         /* Eat section styles */
+         .eat-section {
+             margin-top: 30px;
+             text-align: center;
+             animation: slideInUp 0.8s ease-out 0.6s both;
+         }
+         
+         .eat-prompt h2 {
+             color: #333;
+             font-size: 1.8em;
+             margin-bottom: 10px;
+             animation: gentlePulse 2s ease-in-out infinite;
+         }
+         
+         .eat-prompt p {
+             color: #666;
+             font-size: 1.1em;
+             margin-bottom: 20px;
+         }
+         
+         .bite-counter {
+             font-size: 1.2em;
+             color: #4A90E2;
+             font-weight: bold;
+             margin-top: 15px;
+         }
+         
+         /* Make cake interactive */
+         .completed-cake {
+             cursor: pointer;
+             transition: transform 0.2s ease;
+         }
+         
+         .completed-cake:hover {
+             transform: scale(1.02);
+         }
+         
+         .completed-cake:active {
+             transform: scale(0.98);
+         }
+         
+         /* Bite animation */
+         .bite-effect {
+             position: absolute;
+             font-size: 24px;
+             pointer-events: none;
+             animation: biteFloat 1s ease-out forwards;
+             z-index: 100;
+         }
+         
+         @keyframes biteFloat {
+             0% { 
+                 opacity: 1; 
+                 transform: translateY(0) scale(1);
+             }
+             100% { 
+                 opacity: 0; 
+                 transform: translateY(-50px) scale(1.5);
+             }
+         }
+         
+         /* Cake eating progress */
+         .cake-layer.eaten {
+             opacity: 0.3;
+             transform: scale(0.9);
+             transition: all 0.3s ease;
+         }
+         
+                   .frosting.eaten {
+              opacity: 0.2;
+              transform: scale(0.85);
+              transition: all 0.3s ease;
+          }
+          
+          /* Envelope styles */
+          .envelope {
+              position: fixed;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%) scale(0);
+              width: 300px;
+              height: 200px;
+              background-image: url('images/letter pic.png');
+              background-size: contain;
+              background-position: center;
+              background-repeat: no-repeat;
+              z-index: 2000;
+              opacity: 0;
+              transition: all 0.8s ease;
+              cursor: pointer;
+              border-radius: 10px;
+          }
+          
+          .envelope.show {
+              transform: translate(-50%, -50%) scale(1);
+              opacity: 1;
+          }
+          
+          .envelope:hover {
+              transform: translate(-50%, -50%) scale(1.05);
+          }
+          
+          @keyframes envelopeReveal {
+              0% { 
+                  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                  opacity: 0;
+              }
+              50% { 
+                  transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+                  opacity: 0.8;
+              }
+              100% { 
+                  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                  opacity: 1;
+              }
+          }
+          
+          .envelope.animate {
+              animation: envelopeReveal 1.2s ease-out forwards;
+          }
+          
+          .invitation {
+              position: fixed;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%) scale(0);
+              width: 600px;
+              height: 450px;
+              background-image: url('images/invitation.png');
+              background-size: contain;
+              background-position: center;
+              background-repeat: no-repeat;
+              z-index: 3000;
+              opacity: 0;
+              transition: all 0.8s ease;
+              cursor: pointer;
+              border-radius: 10px;
+          }
+          
+          .invitation.show {
+              transform: translate(-50%, -50%) scale(1);
+              opacity: 1;
+          }
+          
+          .invitation:hover {
+              transform: translate(-50%, -50%) scale(1.05);
+          }
+          
+          @keyframes invitationReveal {
+              0% { 
+                  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                  opacity: 0;
+              }
+              50% { 
+                  transform: translate(-50%, -50%) scale(1.1) rotate(3deg);
+                  opacity: 0.8;
+              }
+              100% { 
+                  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                  opacity: 1;
+              }
+          }
+          
+                     .invitation.animate {
+               animation: invitationReveal 1.5s ease-out forwards;
+           }
+           
+           
+    </style>
+</head>
+<body>
+         <div class="floating-elements" id="floating-elements"></div>
+     
+     <!-- Envelope that appears after cake is eaten -->
+     <div class="envelope" id="envelope"></div>
+     
+           <!-- Invitation that appears when envelope is clicked -->
+      <div class="invitation" id="invitation"></div>
+      
+      
+     
+     <div class="container">
+        <!-- Tap to eat section -->
+             <div class="eat-section" id="eatSection">
+                 <div class="eat-prompt">
+                     <h2>🎂 Tap to eat your birthday cake! 🎂</h2>
+                     <p>Click on the cake to take a bite!</p>
+                 </div>
+                 
+             </div>
+
+                 <div class="cake-section">
+             <div class="completed-cake" id="completedCake">
+                 </div>
+             <div class="cake-description" id="cakeDescription"></div>
+             
+             
+         </div>
+
+      
+
+    <script>
+                           const completedCake = document.getElementById('completedCake');
+          const cakeDescription = document.getElementById('cakeDescription');
+          const eatSection = document.getElementById('eatSection');
+                     const envelope = document.getElementById('envelope');
+           const invitation = document.getElementById('invitation');
+          
+          // Create audio elements for sound effects
+          const eatSound = new Audio('effects/eat.mp3');
+          eatSound.volume = 0.6; // Set volume to 60%
+          
+          const sparkleSound = new Audio('effects/sparkle.mp3');
+          sparkleSound.volume = 0.5; // Set volume to 50%
+          
+                     const paperSound = new Audio('effects/paper.mp3');
+           paperSound.volume = 0.5; // Set volume to 50%
+           
+           const tadaSound = new Audio('effects/tada.mp3');
+           tadaSound.volume = 0.6; // Set volume to 60%
+          
+          let cakeElements = [];
+
+                 // Get the stored cake data
+         const storedData = localStorage.getItem('birthdayCake');
+         console.log('Raw stored data:', storedData);
+         
+         let cakeData = {layers: [], frosting: [], decorations: []};
+         let cakeHTML = '';
+         
+         if (storedData) {
+             try {
+                 const parsedData = JSON.parse(storedData);
+                 
+                 // Check if it's the new format with HTML
+                 if (parsedData.cakeHTML) {
+                     console.log('Found cake HTML, using direct copy method');
+                     cakeData = parsedData.cakeData;
+                     cakeHTML = parsedData.cakeHTML;
+                 } else {
+                     // Old format, just data
+                     console.log('Using old data format');
+                     cakeData = parsedData;
+                 }
+             } catch (e) {
+                 console.log('Error parsing stored data:', e);
+             }
+         }
+
+        const layerColors = {
+            'chocolate': '#8B4513',
+            'vanilla': '#FFF8DC',
+            'strawberry': '#FF69B4',
+            'red-velvet': '#DC143C',
+            'carrot': '#FF8C00',
+            'lemon': '#FFFACD'
+        };
+
+        const layerBorderColors = {
+            'chocolate': '#5D4037',
+            'vanilla': '#DAA520',
+            'strawberry': '#FF1493',
+            'red-velvet': '#8B0000',
+            'carrot': '#FF4500',
+            'lemon': '#FFD700'
+        };
+
+        const frostingColors = {
+            'vanilla': '#FFFFFF',
+            'chocolate': '#8B4513',
+            'strawberry': '#FFB6C1',
+            'cream-cheese': '#F5F5DC'
+        };
+
+        const frostingBorderColors = {
+            'vanilla': '#FFD700',
+            'chocolate': '#654321',
+            'strawberry': '#FF69B4',
+            'cream-cheese': '#DEB887'
+        };
+
+        const decorations = {
+            'candle': '🕯️',
+            'sprinkles': '✨',
+            'cherry': '🍒',
+            'flower': '🌸',
+            'star': '⭐',
+            'heart': '💖'
+        };
+
+                 function buildCompletedCake() {
+             // Clear the cake display first
+             completedCake.innerHTML = '';
+             
+             if (cakeHTML) {
+                 // Use the direct HTML copy method
+                 console.log('Using direct HTML copy method');
+                 completedCake.innerHTML = cakeHTML;
+                 
+                 // Re-add drag functionality to decorations
+                 const decorations = completedCake.querySelectorAll('.cake-decoration');
+                 decorations.forEach(decoration => {
+                     makeDraggable(decoration);
+                 });
+                 
+                 console.log(`Cake copied successfully with ${completedCake.children.length} elements`);
+             } else {
+                 // Fallback to building from data
+                 console.log('Using fallback data method');
+                 
+                 // Add all layers first (in order)
+                 cakeData.layers.forEach((layer, index) => {
+                     console.log(`Adding layer ${index}: ${layer}`);
+                     const layerDiv = document.createElement('div');
+                     layerDiv.className = 'cake-layer';
+                     layerDiv.style.backgroundColor = layerColors[layer];
+                     layerDiv.style.border = `5px solid ${layerBorderColors[layer]}`;
+                     layerDiv.title = layer;
+                     completedCake.appendChild(layerDiv);
+                 });
+                 
+                 // Add all frosting next (in order)
+                 cakeData.frosting.forEach((frostingType, index) => {
+                     console.log(`Adding frosting ${index}: ${frostingType}`);
+                     const frostingDiv = document.createElement('div');
+                     frostingDiv.className = 'cake-layer frosting';
+                     frostingDiv.style.backgroundColor = frostingColors[frostingType];
+                     frostingDiv.style.height = '20px';
+                     frostingDiv.style.marginTop = '4px';
+                     frostingDiv.style.border = `3px solid ${frostingBorderColors[frostingType]}`;
+                     frostingDiv.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                     frostingDiv.title = frostingType + ' frosting';
+                     completedCake.appendChild(frostingDiv);
+                 });
+     
+                          // Add all decorations last (in order with exact positions)
+         if (cakeData.decorations && cakeData.decorations.length > 0) {
+             cakeData.decorations.forEach((decoration, index) => {
+                 console.log(`Adding decoration ${index}: ${decoration.type}`);
+                 const decorationDiv = document.createElement('div');
+                 decorationDiv.className = 'cake-decoration';
+                 decorationDiv.textContent = decorations[decoration.type];
+                 
+                 // Apply exact position with better positioning logic
+                 if (decoration.position && decoration.position.left && decoration.position.top) {
+                     // Convert percentage to pixel position relative to cake container
+                     const leftPercent = parseFloat(decoration.position.left);
+                     const topPercent = parseFloat(decoration.position.top);
+                     
+                     // Position relative to the cake container (280px width, 350px height)
+                     // Adjust for the actual cake area (accounting for margins and padding)
+                     const leftPixel = (leftPercent / 100) * 280;
+                     const topPixel = (topPercent / 100) * 350;
+                     
+                     // Add offset to account for cake container positioning
+                     decorationDiv.style.left = leftPixel + 'px';
+                     decorationDiv.style.top = (topPixel - 40) + 'px'; // Increased offset to move decorations down
+                     console.log(`Positioned at: ${leftPixel}px, ${topPixel - 40}px (from ${decoration.position.left}, ${decoration.position.top})`);
+                 } else {
+                     decorationDiv.style.left = '140px'; // Center horizontally
+                     decorationDiv.style.top = '135px'; // Center vertically (adjusted for new offset)
+                 }
+                 
+                 decorationDiv.style.position = 'absolute';
+                 decorationDiv.style.zIndex = '10';
+                 decorationDiv.setAttribute('data-type', decoration.type);
+                 
+                 // Add drag functionality
+                 makeDraggable(decorationDiv);
+                 
+                 completedCake.appendChild(decorationDiv);
+             });
+         }
+                 
+                                   console.log(`Cake built from data with ${completedCake.children.length} elements`);
+              }
+              
+              // Play tada sound when cake is shown
+              tadaSound.currentTime = 0; // Reset audio to start
+              tadaSound.play().catch(e => console.log('Tada sound failed:', e));
+          }
+         
+         // Interactive eating functionality
+         function setupEating() {
+             // Get all cake elements (layers and frosting)
+             cakeElements = [
+                 ...completedCake.querySelectorAll('.cake-layer:not(.frosting)'),
+                 ...completedCake.querySelectorAll('.frosting')
+             ];
+             
+             console.log(`Found ${cakeElements.length} cake elements to eat`);
+             
+             // Add click event to cake
+             completedCake.addEventListener('click', takeBite);
+             
+             // Add click event to individual cake elements
+             cakeElements.forEach(element => {
+                 element.addEventListener('click', (e) => {
+                     e.stopPropagation(); // Prevent double triggering
+                     takeBite(e);
+                 });
+             });
+         }
+         
+                   function takeBite(event) {
+              // Play eat sound
+              eatSound.currentTime = 0; // Reset audio to start
+              eatSound.play().catch(e => console.log('Eat sound failed:', e));
+              
+              // Create bite effect
+             const biteEffect = document.createElement('div');
+             biteEffect.className = 'bite-effect';
+             biteEffect.textContent = '🍰';
+             
+             // Position the bite effect at click location
+             const rect = completedCake.getBoundingClientRect();
+             const x = event.clientX - rect.left;
+             const y = event.clientY - rect.top;
+             
+             biteEffect.style.left = x + 'px';
+             biteEffect.style.top = y + 'px';
+             
+             completedCake.appendChild(biteEffect);
+             
+             // Remove bite effect after animation
+             setTimeout(() => {
+                 if (biteEffect.parentNode) {
+                     biteEffect.parentNode.removeChild(biteEffect);
+                 }
+             }, 1000);
+             
+             // Eat a cake element if available
+             if (cakeElements.length > 0) {
+                 const elementToEat = cakeElements.shift();
+                 elementToEat.classList.add('eaten');
+                 
+                 // Add eating sound effect (optional)
+                 console.log('🍰 Nom nom nom!');
+                 
+                 // Check if cake is fully eaten
+                 if (cakeElements.length === 0) {
+                     setTimeout(() => {
+                         showCakeEatenMessage();
+                     }, 1000);
+                 }
+             }
+             
+             // Prevent default to avoid text selection
+             event.preventDefault();
+         }
+         
+                                       function showCakeEatenMessage() {
+               // Get the eat-prompt div
+               const eatPrompt = document.querySelector('.eat-prompt');
+               
+               // Change the text content
+               eatPrompt.innerHTML = `
+                   <h2>Oh look, there's something hidden in the cake! What could it be? 🤔</h2>
+               `;
+               
+               // Add a fade-in animation
+               eatPrompt.style.animation = 'fadeIn 0.5s ease';
+               
+               // Reveal the envelope after a short delay
+               setTimeout(() => {
+                   revealEnvelope();
+               }, 2000);
+          }
+          
+                     function revealEnvelope() {
+               // Change background to star background
+               document.body.style.backgroundImage = "url('images/star background.jpg')";
+               
+               // Hide the cake and eat section
+               const cakeSection = document.querySelector('.cake-section');
+               const eatSection = document.getElementById('eatSection');
+               if (cakeSection) cakeSection.style.display = 'none';
+               if (eatSection) eatSection.style.display = 'none';
+               
+               // Play sparkle sound when envelope appears
+               sparkleSound.currentTime = 0; // Reset audio to start
+               sparkleSound.play().catch(e => console.log('Sparkle sound failed:', e));
+               
+               // Add animation class first
+               envelope.classList.add('animate');
+               
+               // After animation, show the envelope
+               setTimeout(() => {
+                   envelope.classList.remove('animate');
+                   envelope.classList.add('show');
+                   
+                   // Add click event to envelope
+                   envelope.addEventListener('click', () => {
+                       // Play paper sound when envelope is clicked
+                       paperSound.currentTime = 0; // Reset audio to start
+                       paperSound.play().catch(e => console.log('Paper sound failed:', e));
+                       
+                       envelope.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                       setTimeout(() => {
+                           envelope.style.transform = 'translate(-50%, -50%) scale(1)';
+                           // Show the invitation
+                           showInvitation();
+                       }, 200);
+                   });
+               }, 1200);
+           }
+          
+                     function showInvitation() {
+               // Add animation class first
+               invitation.classList.add('animate');
+               
+               // After animation, show the invitation
+               setTimeout(() => {
+                   invitation.classList.remove('animate');
+                   invitation.classList.add('show');
+                   
+                                       // Add click event to invitation for interaction
+                    invitation.addEventListener('click', () => {
+                        invitation.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                        setTimeout(() => {
+                            invitation.style.transform = 'translate(-50%, -50%) scale(1)';
+                        }, 200);
+                    });
+               }, 1500);
+           }
+           
+           
+         
+         function makeDraggable(element) {
+             let isDragging = false;
+             let startX, startY;
+             let initialLeft, initialTop;
+
+             element.addEventListener('mousedown', dragStart);
+             element.addEventListener('touchstart', dragStart);
+             document.addEventListener('mousemove', drag);
+             document.addEventListener('touchmove', drag);
+             document.addEventListener('mouseup', dragEnd);
+             document.addEventListener('touchend', dragEnd);
+
+             function dragStart(e) {
+                 e.preventDefault();
+                 isDragging = true;
+                 
+                 // Get initial position
+                 const rect = element.getBoundingClientRect();
+                 const cakeRect = completedCake.getBoundingClientRect();
+                 
+                 if (e.type === 'touchstart') {
+                     startX = e.touches[0].clientX;
+                     startY = e.touches[0].clientY;
+                 } else {
+                     startX = e.clientX;
+                     startY = e.clientY;
+                 }
+                 
+                 initialLeft = rect.left - cakeRect.left;
+                 initialTop = rect.top - cakeRect.top;
+                 
+                 element.style.transition = 'none';
+                 element.style.zIndex = '1000';
+                 element.classList.add('dragging');
+             }
+
+             function drag(e) {
+                 if (!isDragging) return;
+                 e.preventDefault();
+
+                 let currentX, currentY;
+                 if (e.type === 'touchmove') {
+                     currentX = e.touches[0].clientX;
+                     currentY = e.touches[0].clientY;
+                 } else {
+                     currentX = e.clientX;
+                     currentY = e.clientY;
+                 }
+
+                 const deltaX = currentX - startX;
+                 const deltaY = currentY - startY;
+                 
+                 const cakeRect = completedCake.getBoundingClientRect();
+                 const newLeft = initialLeft + deltaX;
+                 const newTop = initialTop + deltaY;
+                 
+                 // Constrain to cake boundaries
+                 const maxLeft = cakeRect.width - element.offsetWidth;
+                 const maxTop = cakeRect.height - element.offsetHeight;
+                 
+                 const constrainedLeft = Math.max(0, Math.min(maxLeft, newLeft));
+                 const constrainedTop = Math.max(0, Math.min(maxTop, newTop));
+                 
+                 element.style.left = constrainedLeft + 'px';
+                 element.style.top = constrainedTop + 'px';
+             }
+
+                                        function dragEnd(e) {
+                 if (!isDragging) return;
+                 isDragging = false;
+                 
+                 element.classList.remove('dragging');
+                 element.style.transition = 'transform 0.15s ease';
+                 element.style.zIndex = '10';
+                 
+                 // Keep the current pixel position and convert to percentage
+                 const currentLeft = parseFloat(element.style.left);
+                 const currentTop = parseFloat(element.style.top);
+                 
+                 // Convert pixel position to percentage relative to cake container (280x350)
+                 // Account for the offset we applied when positioning
+                 const leftPercent = (currentLeft / 280) * 100;
+                 const topPercent = ((currentTop + 40) / 350) * 100; // Add back the new offset
+                 
+                 // Update stored position
+                 const decorationIndex = cakeData.decorations.findIndex(d => 
+                     d.type === element.getAttribute('data-type')
+                 );
+                 
+                 if (decorationIndex !== -1) {
+                     cakeData.decorations[decorationIndex].position = {
+                         left: Math.max(0, Math.min(100, leftPercent)) + '%',
+                         top: Math.max(0, Math.min(100, topPercent)) + '%'
+                     };
+                     
+                     // Update element position to percentage
+                     element.style.left = cakeData.decorations[decorationIndex].position.left;
+                     element.style.top = cakeData.decorations[decorationIndex].position.top;
+                 }
+             }
+         }
+
+         function createConfetti() {
+             const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9', '#F8C471', '#82E0AA', '#F1948A', '#85C1E9', '#D7BDE2'];
+             
+             for (let i = 0; i < 50; i++) {
+                 const confetti = document.createElement('div');
+                 confetti.className = 'confetti';
+                 confetti.style.left = Math.random() * 100 + '%';
+                 confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                 confetti.style.animationDelay = Math.random() * 2 + 's';
+                 confetti.style.animationDuration = (Math.random() * 1 + 2) + 's';
+                 document.body.appendChild(confetti);
+             }
+         }
+     
+                              // Debug: Log the cake data to see what we're working with
+             console.log('Cake Data:', cakeData);
+             console.log('Layers:', cakeData.layers);
+             console.log('Frosting:', cakeData.frosting);
+             console.log('Decorations:', cakeData.decorations);
+             console.log('Layers length:', cakeData.layers.length);
+             console.log('Frosting length:', cakeData.frosting.length);
+         
+         // Test function to verify cake data
+         function testCakeData() {
+             console.log('=== CAKE DATA TEST ===');
+             console.log('Stored data:', storedData);
+             console.log('Parsed data:', cakeData);
+             console.log('Layers count:', cakeData.layers ? cakeData.layers.length : 0);
+             console.log('Frosting count:', cakeData.frosting ? cakeData.frosting.length : 0);
+             console.log('Decorations count:', cakeData.decorations ? cakeData.decorations.length : 0);
+             console.log('=== END TEST ===');
+         }
+         
+         testCakeData();
+         buildCompletedCake();
+         createConfetti();
+         
+         // Setup eating functionality after cake is built
+         setTimeout(() => {
+             setupEating();
+         }, 500);
+         
+         // Simple verification
+         setTimeout(() => {
+             console.log('=== SIMPLE VERIFICATION ===');
+             console.log('Cake container has', completedCake.children.length, 'children');
+             
+             const layers = completedCake.querySelectorAll('.cake-layer:not(.frosting)');
+             const frosting = completedCake.querySelectorAll('.frosting');
+             const decorations = completedCake.querySelectorAll('.cake-decoration');
+             
+             console.log('Found layers:', layers.length);
+             console.log('Found frosting:', frosting.length);
+             console.log('Found decorations:', decorations.length);
+             
+             layers.forEach((layer, i) => {
+                 console.log(`Layer ${i}: ${layer.title}`);
+             });
+             
+             frosting.forEach((frost, i) => {
+                 console.log(`Frosting ${i}: ${frost.title}`);
+             });
+             
+             decorations.forEach((dec, i) => {
+                 console.log(`Decoration ${i}: ${dec.getAttribute('data-type')} at ${dec.style.left}, ${dec.style.top}`);
+             });
+             
+             console.log('=== END VERIFICATION ===');
+         }, 200);
+         
+         // Test the cake order after building
+         setTimeout(() => {
+             console.log('=== CAKE ORDER TEST ===');
+             const cakeElements = completedCake.children;
+             for (let i = 0; i < cakeElements.length; i++) {
+                 const element = cakeElements[i];
+                 if (element.classList.contains('cake-layer') && !element.classList.contains('frosting')) {
+                     console.log(`Layer ${i}: ${element.title}`);
+                 } else if (element.classList.contains('frosting')) {
+                     console.log(`Frosting ${i}: ${element.title}`);
+                 } else if (element.classList.contains('cake-decoration')) {
+                     console.log(`Decoration ${i}: ${element.getAttribute('data-type')} at ${element.style.left}, ${element.style.top}`);
+                 }
+             }
+             console.log('=== END ORDER TEST ===');
+         }, 100);
+
+        setTimeout(() => {
+            console.log('🎵 Happy Birthday! 🎵');
+        }, 1000);
+    </script>
+</body>
+</html>
